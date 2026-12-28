@@ -1,9 +1,9 @@
 #include <iostream>
 #include <thread>
 
-struct func {
+struct Func {
     int& i;
-    func(int& i_) : i(i_) {}
+    Func(int& i_) : i(i_) {}
 
     void operator()()
     {
@@ -21,26 +21,21 @@ struct func {
     }
 }; //!struct func
 
-void oops()
+void f()
 {
-    int some_local_state = 100;
-    func my_func(some_local_state);
-
-    std::thread my_thread(my_func);
-    my_thread.detach();
-    // my_thread.join();
+    int some_local_state = 0;
+    Func my_func(some_local_state);
+    std::thread t(my_func);
+    try {
+        // do_something_in_current_thread();
+    } catch(...) {
+        t.join();
+        throw;
+    }
+    t.join();
 }
-
 
 int main()
 {
-    oops();
-
-    // int i = 100;
-    // func cc(i);
-    // std::cout << cc.i << std::endl;
-    // i = 101;
-    // std::cout << cc.i << std::endl;
-
     return 0;
 }
