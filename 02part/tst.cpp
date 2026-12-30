@@ -50,6 +50,7 @@ void oops_again(int i)
 
 int main()
 {
-    oops(123);
+    // oops(123);
+    std::cout << std::thread::hardware_concurrency() << std::endl;
     return 0;
 }
